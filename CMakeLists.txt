@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.16)
+# CMake 3.21 is required by CDS
+cmake_minimum_required(VERSION 3.21)
 
 project(CHIP-8 VERSION 0.1.0 LANGUAGES C CXX)
 
@@ -8,6 +9,7 @@ option(CP8_FETCH_SDL "Always download and build SDL2 instead of using an install
 option(CP8_ENABLE_SANITIZERS "Builds the emulator and the tests with the address sanitizer (which also detects memory leaks on Linux) and the undefined behavior sanitizer (GCC and Clang only)" OFF)
 set(CP8_SDL2_MIN_VERSION "2.0.0" CACHE STRING "Minimum SDL2 version required when using an installed SDL2")
 set(CP8_SDL2_FETCH_TAG "release-2.32.10" CACHE STRING "SDL2 git tag that is downloaded if no installed SDL2 is used")
+set(CP8_CDS_FETCH_TAG "main" CACHE STRING "CDS git tag, branch or commit that is downloaded")
 
 # These options only affect the build if the built-type is Debug - otherwise they will be ignored
 option(CP8_DEBUG_PRINT_BYTECODE "Determines whether the instructions are printed" OFF)
@@ -33,12 +35,16 @@ endif()
 # Adding own cmake scripts
 include(chip8_check)
 include(chip8_sdl)
+include(chip8_cds)
 
 # Checking dependencies
 CHIP8_Check_Dependencies()
 
 # Find SDL2 (or download it if it is not installed)
 CHIP8_Find_SDL2()
+
+# Download CDS
+CHIP8_Fetch_CDS()
 
 # The sanitizers are enabled after SDL2 was found (or downloaded), so only the code of this project is instrumented
 if(CP8_ENABLE_SANITIZERS)
