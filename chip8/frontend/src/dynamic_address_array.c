@@ -14,10 +14,10 @@
  ****************************************************************************/
 
 /**
- * @file dynamic_address_array.h
- * @brief Definiitons regarding the dynamic address array
+ * @file dynamic_address_array.c
+ * @brief Definitions regarding the dynamic address array
  */
 
 #include "frontend/dynamic_address_array.h"
 
-GENERATE_DYNAMIC_ARRAY_FUNCTIONS(uint16_t)
+CDS_DYNAMIC_ARRAY_FUNCTIONS(address_array, uint16_t, CDS_NO_DROP)
