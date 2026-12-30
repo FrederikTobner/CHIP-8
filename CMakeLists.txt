@@ -9,7 +9,7 @@ option(CP8_FETCH_SDL "Always download and build SDL2 instead of using an install
 option(CP8_ENABLE_SANITIZERS "Builds the emulator and the tests with the address sanitizer (which also detects memory leaks on Linux) and the undefined behavior sanitizer (GCC and Clang only)" OFF)
 set(CP8_SDL2_MIN_VERSION "2.0.0" CACHE STRING "Minimum SDL2 version required when using an installed SDL2")
 set(CP8_SDL2_FETCH_TAG "release-2.32.10" CACHE STRING "SDL2 git tag that is downloaded if no installed SDL2 is used")
-set(CP8_CDS_FETCH_TAG "main" CACHE STRING "CDS git tag, branch or commit that is downloaded")
+set(CP8_CDS_FETCH_TAG "v0.1.0" CACHE STRING "CDS git tag, branch or commit that is downloaded")
 
 # These options only affect the build if the built-type is Debug - otherwise they will be ignored
 option(CP8_DEBUG_PRINT_BYTECODE "Determines whether the instructions are printed" OFF)
