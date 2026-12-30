@@ -15,7 +15,7 @@
 
 /**
  * @file address_hash_table.h
- * @brief Declarations regarding the hashtable that stored memory adresses under their label
+ * @brief Declarations regarding the hashtable that stores memory addresses under their label
  */
 
 #ifndef CHIP8_ADDRESS_HASH_TABLE_H_
@@ -23,12 +23,10 @@
 
 #include <stdint.h>
 
-#include "base/table_code_gen.h"
+#include <cds/hash_map.h>
 
-GENERATE_TABLE_ENTRY_TYPE(uint16_t)
+CDS_HASH_MAP_TYPE(address_table, char const *, uint16_t)
 
-GENERATE_TABLE_TYPE(uint16_t)
-
-GENERATE_TABLE_PROTOTYPES(uint16_t)
+CDS_HASH_MAP_PROTOTYPES(address_table, char const *, uint16_t)
 
 #endif

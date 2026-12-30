@@ -15,11 +15,13 @@
 
 /**
  * @file address_hash_table.c
- * @brief Definitions regarding the hashtable that stored memory adresses under their label
+ * @brief Definitions regarding the hashtable that stores memory addresses under their label
  */
 
 #include "frontend/address_hash_table.h"
 
-#include "fnv1a.h"
+#include <cds/hooks.h>
 
-GENERATE_TABLE_FUNCTIONS(uint16_t, fnv1a_hash_data)
+// The table stores its own copy of every label
+CDS_HASH_MAP_FUNCTIONS(address_table, char const *, uint16_t, cds_cstr_hash, cds_cstr_eq, cds_cstr_clone, cds_cstr_drop,
+                       CDS_NO_DROP)

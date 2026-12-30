@@ -37,9 +37,9 @@ typedef struct {
     /// Line counter - used for error reporting
     uint32_t line;
     /// Address table - used to store the adress of a label definition
-    uint16_t_table_t addressTable;
+    address_table addressTable;
     /// Address table - used to store unresolved label references
-    addresses_hash_table_t addressesTable;
+    addresses_table addressesTable;
 } assembler_t;
 
 /// @brief Initializes the assembler

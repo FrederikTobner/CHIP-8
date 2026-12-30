@@ -19,6 +19,9 @@
  */
 
 #include "frontend/assembler.h"
+
+#include <cds/common.h>
+
 #include "base/chip8.h"
 #ifdef PRINT_BYTE_CODE
 #include "base/debug_bytecode.h"
@@ -58,12 +61,9 @@ int assembler_initialize(assembler_t * assembler, char const * source) {
     assembler->start = source;
     assembler->current = source;
     assembler->line = 1u;
-    if (uint16_t_table_init_table(&assembler->addressTable)) {
-        return -1;
-    }
-    if (addresses_table_init_table(&assembler->addressesTable)) {
-        return -1;
-    }
+    // Zero initialized tables are empty, they allocate memory with the first entry
+    assembler->addressTable = (address_table){0};
+    assembler->addressesTable = (addresses_table){0};
     return 0;
 }
 
@@ -77,8 +77,8 @@ int assembler_process_file(assembler_t * assembler, uint8_t * memory) {
     }
     assembler_patch_jump_instructions(assembler, memory);
     free(assembler->source);
-    uint16_t_table_free_entries(&assembler->addressTable);
-    addresses_table_free_entries(&assembler->addressesTable);
+    CDS_DROP(&assembler->addressTable);
+    CDS_DROP(&assembler->addressesTable);
     return 0;
 }
 
@@ -205,17 +205,15 @@ static void assembler_scan_label(assembler_t * assembler, uint16_t memoryLocatio
     }
     memcpy(label, labelStart, length);
     label[length] = '\0';
-    if (uint16_t_table_look_up_entry(label, &assembler->addressTable)) {
-        free(label);
+    cds_status_t const status = address_table_insert(&assembler->addressTable, label, memoryLocation);
+    // The table stores its own copy of the label
+    free(label);
+    if (status == CDS_STATUS_EXISTING) {
         assembler_report_error(assembler, "Label is defined more than once");
     }
-    // The table takes ownership of the label
-    uint16_t_table_entry_t * entry = uint16_t_table_entry_new(memoryLocation, label);
-    if (!entry) {
-        free(label);
+    if (status == CDS_STATUS_ERROR) {
         assembler_report_error(assembler, "Unable to allocate memory for label");
     }
-    uint16_t_table_insert_entry(entry, &assembler->addressTable);
     // Skipping the colon
     assembler_advance(assembler);
 }
@@ -408,19 +406,18 @@ static uint16_t assembler_convert_label_to_address(assembler_t * assembler, uint
     }
     memcpy(label, labelStart, length);
     label[length] = '\0';
-    uint16_t address = 0;
-    uint16_t_table_entry_t * entry = uint16_t_table_look_up_entry(label, &assembler->addressTable);
-    if (entry) {
-        // The label is defined
-        address = entry->data;
-        free(label);
-    } else {
-        // The label is not defined yet. The table takes ownership of the label unless the label is already referenced
-        if (addresses_table_add(memoryLocation, label, &assembler->addressesTable) != 0) {
-            free(label);
-        }
+    uint16_t const * address = address_table_find(&assembler->addressTable, label);
+    bool stored = true;
+    if (!address) {
+        // The label is not defined yet, so the instruction is patched after the whole file was read
+        address_array * references = addresses_table_get_or_insert(&assembler->addressesTable, label);
+        stored = references && address_array_add(references, memoryLocation);
     }
-    return address;
+    free(label);
+    if (!stored) {
+        assembler_report_error(assembler, "Unable to allocate memory for label");
+    }
+    return address ? *address : 0;
 }
 
 /// @brief Converts the mnemnic representation of a register to binary
@@ -469,25 +466,20 @@ static inline void assembler_report_error(assembler_t * assembler, char const * 
     exit(EXIT_CODE_ASSEMBLER_ERROR);
 }
 
-/// @brief
-/// @param assembler
-/// @param memory
+/// @brief Writes the addresses of the labels into the instructions that referenced a label before it was defined
+/// @param assembler The assembler where the labels and the references are stored
+/// @param memory The memory where the instructions are stored
 static void assembler_patch_jump_instructions(assembler_t * assembler, uint8_t * memory) {
-    for (size_t i = 0; i < assembler->addressesTable.allocated; i++) {
-        if (assembler->addressesTable.entries[i] && assembler->addressesTable.entries[i] != ADDRESSES_ENTRY_TOMBSTONE) {
-            uint16_t_table_entry_t * addressEntry = NULL;
-            addressEntry =
-                uint16_t_table_look_up_entry(assembler->addressesTable.entries[i]->key, &assembler->addressTable);
-            if (!addressEntry) {
-                fprintf(stderr, "Unable to resolve label reference %s\n", assembler->addressesTable.entries[i]->key);
-                free(assembler->source);
-                exit(EXIT_CODE_ASSEMBLER_ERROR);
-            }
-            for (size_t j = 0; j < assembler->addressesTable.entries[i]->array->used; j++) {
-                uint16_t instructionLocation = assembler->addressesTable.entries[i]->array->data[j];
-                memory[instructionLocation] |= (addressEntry->data >> 8) & 0x0F;
-                memory[instructionLocation + 1] |= addressEntry->data & 0xFF;
-            }
+    CDS_FOREACH(reference, &assembler->addressesTable) {
+        uint16_t const * address = address_table_find(&assembler->addressTable, reference->key);
+        if (!address) {
+            fprintf(stderr, "Unable to resolve label reference %s\n", reference->key);
+            free(assembler->source);
+            exit(EXIT_CODE_ASSEMBLER_ERROR);
+        }
+        CDS_FOREACH(instructionLocation, &reference->value) {
+            memory[*instructionLocation] |= (*address >> 8) & 0x0F;
+            memory[*instructionLocation + 1] |= *address & 0xFF;
         }
     }
 }

@@ -32,6 +32,10 @@ The emulator has the following dependencies
 SDL2 is looked up with `find_package(SDL2)` (e.g. `libsdl2-dev` on Debian/Ubuntu, `sdl2` on Homebrew, `sdl2` via vcpkg).
 If no installed SDL2 is found, it is downloaded and built automatically.
 
+* [CDS](https://github.com/FrederikTobner/CDS) a header only library with the hash tables and dynamic arrays that are used by the assembler.
+
+CDS is always downloaded by CMake. The option `CP8_CDS_FETCH_TAG` selects the branch, tag or commit.
+
 ## Building and testing
 
 The project provides [CMake presets](CMakePresets.json) that build the emulator together with the tests (CMake 3.21 or newer):

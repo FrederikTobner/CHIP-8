@@ -23,10 +23,10 @@
 
 #include <stdint.h>
 
-#include "base/dynamic_array_code_gen.h"
+#include <cds/dynamic_array.h>
 
-GENERATE_DYNAMIC_ARRAY_TYPE(uint16_t)
+CDS_DYNAMIC_ARRAY_TYPE(address_array, uint16_t)
 
-GENERATE_DYNAMIC_ARRAY_PROTOTYPES(uint16_t)
+CDS_DYNAMIC_ARRAY_PROTOTYPES(address_array, uint16_t)
 
 #endif
