@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['line_0',['line',['../structassembler__t.html#a311196674133e618759342d6be698474',1,'assembler_t']]]
+  ['memory_0',['memory',['../structvirtual__machine__t.html#a5987db636a9b13af8d42f867f621fadb',1,'virtual_machine_t']]]
 ];

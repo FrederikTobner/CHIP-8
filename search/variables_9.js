@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['programcounter_0',['programCounter',['../structvirtual__machine__t.html#ac2c697bf7b6fc26b306c9e24196566e6',1,'virtual_machine_t']]]
+  ['renderer_0',['renderer',['../structdisplay__t.html#a966da7a60c4ea3ba301e26ccc5efe452',1,'display_t']]]
 ];

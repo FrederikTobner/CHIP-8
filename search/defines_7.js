@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['offset_5fbasis_0',['OFFSET_BASIS',['../fnv1a_8c.html#af5742a681f358cbb9e0ffc838ab306a3',1,'fnv1a.c']]],
-  ['opcode_5fconversion_5ferror_5fmessage_1',['OPCODE_CONVERSION_ERROR_MESSAGE',['../assembler_8c.html#a98c02dfcb4baf45365006751dc630c4b',1,'assembler.c']]]
+  ['vm_5fdefault_5finstructions_5fper_5fsecond_0',['VM_DEFAULT_INSTRUCTIONS_PER_SECOND',['../virtual__machine_8h.html#a133fbebd7b05e29f6d57e9e41246e0ff',1,'virtual_machine.h']]],
+  ['vm_5fframes_5fper_5fsecond_1',['VM_FRAMES_PER_SECOND',['../virtual__machine_8h.html#a32305eba150f7950730fa1aabbe1381e',1,'virtual_machine.h']]],
+  ['vm_5fstack_5fsize_2',['VM_STACK_SIZE',['../virtual__machine_8h.html#a5adc81cde9c0899bf2affca8feea48a2',1,'virtual_machine.h']]]
 ];

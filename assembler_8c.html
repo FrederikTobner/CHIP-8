@@ -96,6 +96,7 @@ $(function(){initNavTree('assembler_8c.html','',''); });
 <p>Definitions regarding the assembler of the emulator.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="assembler_8h_source.html">frontend/assembler.h</a>&quot;</code><br />
+<code>#include &lt;cds/common.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="chip8_8h_source.html">base/chip8.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="exit__code_8h_source.html">base/exit_code.h</a>&quot;</code><br />
 </div><table class="memberdecls">
@@ -145,7 +146,8 @@ Functions</h2></td></tr>
 <tr class="memitem:aa8e9b429d8e001f5250e009a2bb6e92f" id="r_aa8e9b429d8e001f5250e009a2bb6e92f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8e9b429d8e001f5250e009a2bb6e92f">assembler_report_error</a> (<a class="el" href="structassembler__t.html">assembler_t</a> *assembler, char const *format,...)</td></tr>
 <tr class="memdesc:aa8e9b429d8e001f5250e009a2bb6e92f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports an error when the assembly waas processed.  <br /></td></tr>
 <tr class="memitem:a17dc0c350b40d18062784b4b63826fa1" id="r_a17dc0c350b40d18062784b4b63826fa1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17dc0c350b40d18062784b4b63826fa1">assembler_skip_whitespace</a> (<a class="el" href="structassembler__t.html">assembler_t</a> *)</td></tr>
-<tr class="memitem:ae24c19acc24d426cb6c4ae92e349bf8b" id="r_ae24c19acc24d426cb6c4ae92e349bf8b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae24c19acc24d426cb6c4ae92e349bf8b">assembler_patch_jump_instructions</a> (<a class="el" href="structassembler__t.html">assembler_t</a> *, uint8_t *)</td></tr>
+<tr class="memitem:aa0140228dab8ac7be6974454af9176d0" id="r_aa0140228dab8ac7be6974454af9176d0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0140228dab8ac7be6974454af9176d0">assembler_patch_jump_instructions</a> (<a class="el" href="structassembler__t.html">assembler_t</a> *assembler, uint8_t *memory)</td></tr>
+<tr class="memdesc:aa0140228dab8ac7be6974454af9176d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the addresses of the labels into the instructions that referenced a label before it was defined.  <br /></td></tr>
 <tr class="memitem:acc7fb168dc356c118e5b34ac65f4831a" id="r_acc7fb168dc356c118e5b34ac65f4831a"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc7fb168dc356c118e5b34ac65f4831a">assembler_process_section</a> (<a class="el" href="structassembler__t.html">assembler_t</a> *assembler, uint8_t *memory, uint16_t *memoryLocation)</td></tr>
 <tr class="memdesc:acc7fb168dc356c118e5b34ac65f4831a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes a section in a chip8 assembly file.  <br /></td></tr>
 <tr class="memitem:a97d2270d2ca751444d6555f0eb984d25" id="r_a97d2270d2ca751444d6555f0eb984d25"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97d2270d2ca751444d6555f0eb984d25">assembler_process_data_section</a> (<a class="el" href="structassembler__t.html">assembler_t</a> *assembler, uint8_t *memory, uint16_t *memoryLocation)</td></tr>
@@ -760,8 +762,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ae24c19acc24d426cb6c4ae92e349bf8b" name="ae24c19acc24d426cb6c4ae92e349bf8b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae24c19acc24d426cb6c4ae92e349bf8b">&#9670;&#160;</a></span>assembler_patch_jump_instructions()</h2>
+<a id="aa0140228dab8ac7be6974454af9176d0" name="aa0140228dab8ac7be6974454af9176d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0140228dab8ac7be6974454af9176d0">&#9670;&#160;</a></span>assembler_patch_jump_instructions()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -786,10 +788,12 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Writes the addresses of the labels into the instructions that referenced a label before it was defined. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">assembler</td><td></td></tr>
-    <tr><td class="paramname">memory</td><td></td></tr>
+    <tr><td class="paramname">assembler</td><td>The assembler where the labels and the references are stored </td></tr>
+    <tr><td class="paramname">memory</td><td>The memory where the instructions are stored </td></tr>
   </table>
   </dd>
 </dl>

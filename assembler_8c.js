@@ -19,7 +19,7 @@ var assembler_8c =
     [ "assembler_is_decimal", "assembler_8c.html#afaac85b38d611257453f72f6689a98d4", null ],
     [ "assembler_is_hexa", "assembler_8c.html#adbeb0be4b19b0c022891bba367d8f3e6", null ],
     [ "assembler_is_label_character", "assembler_8c.html#a13a9ade650d7a77d2a94eedbefe356c2", null ],
-    [ "assembler_patch_jump_instructions", "assembler_8c.html#ae24c19acc24d426cb6c4ae92e349bf8b", null ],
+    [ "assembler_patch_jump_instructions", "assembler_8c.html#aa0140228dab8ac7be6974454af9176d0", null ],
     [ "assembler_peek", "assembler_8c.html#a30ffc111e94c2feea7c67449d2c9f180", null ],
     [ "assembler_peek_ahead", "assembler_8c.html#a6fe58206f184a17dbdd4eb15fee020b6", null ],
     [ "assembler_process_data_section", "assembler_8c.html#a97d2270d2ca751444d6555f0eb984d25", null ],

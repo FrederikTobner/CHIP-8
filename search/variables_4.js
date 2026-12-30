@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['graphicssystem_0',['graphicsSystem',['../structdisplay__t.html#a2fe9b27f14729aee5fdea9b4e059b2c9',1,'display_t']]]
+  ['i_0',['I',['../structvirtual__machine__t.html#a16402eaf01018447c9ddcd65ac72e1b3',1,'virtual_machine_t']]],
+  ['instructionsperframe_1',['instructionsPerFrame',['../structvirtual__machine__t.html#abdcd14c20e048ef11df06f05bfb7c250',1,'virtual_machine_t']]]
 ];

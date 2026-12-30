@@ -53,8 +53,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"address__hash__table_8c.html",
-"structdisplay__t.html"
+"address__hash__table_8c.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

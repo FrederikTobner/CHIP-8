@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['i_0',['I',['../structvirtual__machine__t.html#a16402eaf01018447c9ddcd65ac72e1b3',1,'virtual_machine_t']]],
-  ['instructionsperframe_1',['instructionsPerFrame',['../structvirtual__machine__t.html#abdcd14c20e048ef11df06f05bfb7c250',1,'virtual_machine_t']]]
+  ['keywaitbaseline_0',['keyWaitBaseline',['../structvirtual__machine__t.html#aaa04c95fdc9aa95acfcc866e67ec00cd',1,'virtual_machine_t']]],
+  ['kprogramstart_1',['kProgramStart',['../virtual__machine__test_8h.html#a53076226ed626001071b648570ac9dce',1,'virtual_machine_test.h']]]
 ];

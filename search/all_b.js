@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['new_0',['new',['../memory_8h.html#a518c89cb2621f36969e3e662d0491200',1,'memory.h']]]
+  ['opcode_5fconversion_5ferror_5fmessage_0',['OPCODE_CONVERSION_ERROR_MESSAGE',['../assembler_8c.html#a98c02dfcb4baf45365006751dc630c4b',1,'assembler.c']]]
 ];
